@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notice Board Node - Smart School Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand-container">
+            <a href="index.html" class="back-btn">⟵ Back to Systems Hub</a>
+            <div>
+                <h1>Notice Board Bulletin Broadcast Node</h1>
+                <p class="sub-branding">Institutional Information Stream Routing Arrays Channel</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-wrapper grid-2-col">
+        <section class="form-box">
+            <div class="box-header">
+                <h2>Deploy System Broadcast Payload</h2>
+                <p>Post high priority annotations, dates alerts filters parameters directly into dashboard feeds streams.</p>
+            </div>
+            <div class="input-group">
+                <label class="field-label">Broadcast Heading Title</label>
+                <input type="text" id="noticeTitle" placeholder="Internal Memo Alert Subject Heading Title">
+                
+                <label class="field-label">Announcement Target Streams Category</label>
+                <select id="noticeCategory">
+                    <option value="Exam">Academic Examination Directive</option>
+                    <option value="Holiday">Institutional Holiday Announcement</option>
+                    <option value="Event">Cultural / Extra-Curricular Event Notice</option>
+                </select>
+                
+                <label class="field-label">Detailed Notice Payload Message</label>
+                <textarea id="noticeDesc" placeholder="Enter detailed operational memo notes block text information content payload..."></textarea>
+                
+                <div class="checkbox-container-custom">
+                    <input type="checkbox" id="pinNotice"> 
+                    <label for="pinNotice">Float to Top Layer (Assign High Priority Pin State Flags)</label>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="ApplicationKernel.handleNoticePublishing()">Publish Stream Message Node</button>
+            </div>
+        </section>
+
+        <section class="bulletin-board-container">
+            <div class="table-header-row" style="margin-bottom: 25px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
+                <div>
+                    <h2>Live Broadcast Feed Stream Channel</h2>
+                    <p class="sub-heading-text">Chronological dynamic annotation blocks tracked records.</p>
+                </div>
+                <div class="filter-tabs">
+                    <button class="tab-btn active" onclick="ApplicationKernel.changeNoticeTabFilter('All', this)">All Feeds</button>
+                    <button class="tab-btn" onclick="ApplicationKernel.changeNoticeTabFilter('Exam', this)">Directives</button>
+                    <button class="tab-btn" onclick="ApplicationKernel.changeNoticeTabFilter('Holiday', this)">Holidays</button>
+                </div>
+            </div>
+            <div class="notice-cards-pool" id="noticeCardsPool"></div>
+        </section>
+    </div>
+    <div id="toastNotification" class="toast-overlay"></div>
+    <script src="script.js"></script>
+</body>
+</html>

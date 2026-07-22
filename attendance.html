@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Registry - Smart School Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand-container">
+            <a href="index.html" class="back-btn">⟵ Back to Systems Hub</a>
+            <div>
+                <h1>Compliance Operations Controller</h1>
+                <p class="sub-branding">Attendance Logs & Duty Threshold Validation Node</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-wrapper">
+        <section class="form-box attendance-ctrl-bar">
+            <div class="ctrl-group">
+                <label for="attendanceDate" class="control-label-text">Operational Log Timestamp Date:</label>
+                <input type="date" id="attendanceDate">
+            </div>
+            <div class="action-row">
+                <button class="btn btn-primary" onclick="ApplicationKernel.commitDailyAttendanceRegistry()">💾 Commit Daily Registry Node</button>
+                <button class="btn btn-secondary" onclick="ApplicationKernel.triggerCSVDataExport()">📥 Export Schema Data (.CSV)</button>
+            </div>
+        </section>
+
+        <section class="table-box" style="margin-top: 25px;">
+            <div class="box-header-title">
+                <h2>Daily Operational Attendance Verification Roll</h2>
+                <p class="sub-heading-text">Real-time compilation tracking indicators, highlight indicators for compliance below 75% rule constraint bounds parameters.</p>
+            </div>
+            <table id="attendanceRollTable">
+                <thead>
+                    <tr>
+                        <th>Student Key ID</th>
+                        <th>Student Name Registry</th>
+                        <th>Presence Status Switch Toggle Flags</th>
+                        <th>Institutional Attendance Track Compliance Rate</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </div>
+    <div id="toastNotification" class="toast-overlay"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Analytics - Smart School Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand-container">
+            <a href="index.html" class="back-btn">⟵ Back to Systems Hub</a>
+            <div>
+                <h1>Result Data Management Node</h1>
+                <p class="sub-branding">Academic Performance Optimization Registry</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-wrapper grid-2-col">
+        <section class="form-box">
+            <div class="box-header">
+                <h2>Enrol Student Performance Logs</h2>
+                <p>Compile raw scores array metrics into system state cache records.</p>
+            </div>
+            <div class="input-group">
+                <label class="field-label">Student Information</label>
+                <input type="text" id="resName" placeholder="Full Name">
+                <input type="text" id="resRoll" placeholder="Unique Registration Roll Number Code (e.g. STU2026_01)">
+                
+                <label class="field-label" style="margin-top: 10px;">Subject Assessment Parameters Scores (Max 100)</label>
+                <div class="marks-grid-inputs">
+                    <div><span class="subject-mini-label">Tamil</span><input type="number" id="mTamil" min="0" max="100" placeholder="00"></div>
+                    <div><span class="subject-mini-label">English</span><input type="number" id="mEnglish" min="0" max="100" placeholder="00"></div>
+                    <div><span class="subject-mini-label">Maths</span><input type="number" id="mMaths" min="0" max="100" placeholder="00"></div>
+                    <div><span class="subject-mini-label">Science</span><input type="number" id="mScience" min="0" max="100" placeholder="00"></div>
+                    <div><span class="subject-mini-label">Social</span><input type="number" id="mSocial" min="0" max="100" placeholder="00"></div>
+                </div>
+                <button class="btn btn-success" style="margin-top: 15px;" onclick="ApplicationKernel.handleResultSubmission()">Compute, Validate & Save Ledger</button>
+            </div>
+        </section>
+
+        <section class="table-box">
+            <div class="table-header-row">
+                <div>
+                    <h2>Academic Achievement Ledger</h2>
+                    <p class="sub-heading-text">Live records monitoring stream ledger mapping grids arrays.</p>
+                </div>
+                <div class="action-row">
+                    <input id="searchResult" type="text" placeholder="🔍 Search records index filter..." onkeyup="ApplicationKernel.filterResultTableUI()">
+                    <button class="btn btn-secondary" onclick="window.print()">🖨️ Export Printable Report</button>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Registration ID</th>
+                            <th>Student Identity Name</th>
+                            <th>Aggregated Total</th>
+                            <th>Mean Percent</th>
+                            <th>Grading Class</th>
+                            <th>System Status</th>
+                            <th>Purge Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <div id="toastNotification" class="toast-overlay"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart School Portal - Enterprise Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand-container">
+            <span class="brand-logo">🏛️</span>
+            <div>
+                <h1>Smart School Portal</h1>
+                <p class="sub-branding">Enterprise Academic Management Kernel</p>
+            </div>
+        </div>
+        <div class="system-meta-block">
+            <span class="system-badge">System Core v2.4.0</span>
+            <p class="current-date-tracker" id="liveDateDisplay">Loading Node Clock...</p>
+        </div>
+    </header>
+
+    <div class="app-wrapper">
+        <section class="metrics-grid">
+            <div class="metric-card" style="border-top: 4px solid var(--primary-light);">
+                <div class="metric-icon" style="color: var(--primary-light); background: #eff6ff;">📊</div>
+                <div class="metric-info">
+                    <span class="metric-label">Academic Grade Registry</span>
+                    <h3 id="totalResultsCount">0</h3>
+                    <p class="metric-sub-text">Processed Marksheets</p>
+                </div>
+            </div>
+            <div class="metric-card" style="border-top: 4px solid var(--success-mint);">
+                <div class="metric-icon" style="color: var(--success-mint); background: #ecfdf5;">✅</div>
+                <div class="metric-info">
+                    <span class="metric-label">Operational Roll Metrics</span>
+                    <h3 id="activeAttendanceCount">0%</h3>
+                    <p class="metric-sub-text">Cumulative Attendance Rate</p>
+                </div>
+            </div>
+            <div class="metric-card" style="border-top: 4px solid var(--warning-amber);">
+                <div class="metric-icon" style="color: var(--warning-amber); background: #fffbeb;">📢</div>
+                <div class="metric-info">
+                    <span class="metric-label">Broadcast Feeds Engine</span>
+                    <h3 id="activeNoticesCount">0</h3>
+                    <p class="metric-sub-text">Active Announcements</p>
+                </div>
+            </div>
+        </section>
+
+        <main class="navigation-matrix">
+            <h2 class="section-title">Institutional Management Core Modules</h2>
+            <div class="card-grid">
+                <div class="nav-card" onclick="location.href='result.html'">
+                    <div class="card-banner result-banner"></div>
+                    <div class="card-content">
+                        <div class="card-header-row">
+                            <h3>📊 Result Management System</h3>
+                            <span class="module-status-pill online">Active</span>
+                        </div>
+                        <p>Processes transactional academic datasets, executes standard mathematical statistical grade allocations pipelines and report compilation hooks.</p>
+                        <div class="card-footer-action">
+                            <span class="action-trigger">Launch Module</span>
+                            <span class="arrow-indicator">⟶</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-card" onclick="location.href='attendance.html'">
+                    <div class="card-banner attendance-banner"></div>
+                    <div class="card-content">
+                        <div class="card-header-row">
+                            <h3>✅ Roll Call Verification Engine</h3>
+                            <span class="module-status-pill online">Active</span>
+                        </div>
+                        <p>Tracks and caches institutional attendance logs matrices data sets, logs relative duty indicators thresholds alerts constraints validations.</p>
+                        <div class="card-footer-action">
+                            <span class="action-trigger">Launch Module</span>
+                            <span class="arrow-indicator">⟶</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-card" onclick="location.href='notice.html'">
+                    <div class="card-banner notice-banner"></div>
+                    <div class="card-content">
+                        <div class="card-header-row">
+                            <h3>📢 Bulletin Broadcast Matrix</h3>
+                            <span class="module-status-pill online">Active</span>
+                        </div>
+                        <p>Deploys system operational notices streams parameters nodes, implements custom priority parameters and content filters channels tracking.</p>
+                        <div class="card-footer-action">
+                            <span class="action-trigger">Launch Module</span>
+                            <span class="arrow-indicator">⟶</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toastNotification" class="toast-overlay"></div>
+    <script src="script.js"></script>
+</body>
+</html>
